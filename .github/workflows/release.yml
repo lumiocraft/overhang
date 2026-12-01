@@ -11,12 +11,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Tag must match package.json version
+        run: node -e "const v=require('./package.json').version; if ('v'+v !== process.env.GITHUB_REF_NAME) { console.error('tag '+process.env.GITHUB_REF_NAME+' does not match package.json '+v); process.exit(1) }"
       - run: npm test
       - name: Package
         run: |
           V=${GITHUB_REF_NAME#v}
+          node scripts/build.js
           cp dist/lumio-stack.html dist/LumioStack-$V.html
-          (cd dist && sha256sum LumioStack-$V.html > SHA256SUMS.txt)
+          (cd dist && sha256sum LumioStack-$V.html > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
       - uses: softprops/action-gh-release@v2
         with:
           files: |
