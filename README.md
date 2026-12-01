@@ -1,0 +1,39 @@
+# Lumio Stack
+
+[![CI](https://github.com/lumiocraft/lumio-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-stack/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-stack)](https://github.com/lumiocraft/lumio-stack/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+A one-button stacking game. A block slides across the screen, you drop it on the tower, and whatever hangs over the edge is cut off. The tower gets narrower with every miss and the block gets faster. One file, works offline on desktop and phone, no ads, no account.
+
+<p align="center"><img src="assets/play.png" alt="Lumio Stack gameplay" width="300"> <img src="assets/gameover.png" alt="Game over screen" width="300"></p>
+
+## Play
+
+Download `LumioStack-<version>.html` from [Releases](../../releases/latest) and open it in any modern browser, or open `index.html` from a clone.
+
+- Tap, click or press Space / Enter to drop the block. Same key restarts.
+- A drop within 5 px of the block below is **perfect**: it snaps into place and keeps its width.
+- Three perfect drops in a row start to **regrow** your block, up to its starting width.
+- A drop with no overlap ends the run. Your best score is saved in localStorage.
+
+## Rules in numbers
+
+Score: 1 point per block, perfect drops give 2 plus the combo (capped at 8). Speed starts at 210 px/s and rises 11 px/s per block up to 560 px/s. All of this lives in `src/core.js` and is covered by unit tests.
+
+## About the screenshots
+
+The images are real renders of the game in headless Chrome. The drops in them come from a scripted run through the real rules engine (`index.html#demo` and `#demo-over`), not a human playing. Animations (falling cut pieces, flash) are not visible in still images.
+
+## Limits
+
+- No sound, no leaderboards, one game mode.
+- Timing uses `requestAnimationFrame`; on very slow devices the block may look choppy but the rules stay fair because movement uses elapsed time.
+- Checked in headless Chrome and by Node unit tests. Not tested on every browser or phone.
+
+## Develop
+
+```
+npm test
+npm run build   # writes dist/lumio-stack.html
+```
+
+MIT licensed. See NOTICE.md.

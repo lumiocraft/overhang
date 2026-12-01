@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Lumio Stack: a one-button stacking game</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0f1a;color:#e2e8f0;font:15px system-ui,Segoe UI,sans-serif;overflow:hidden;touch-action:manipulation}
+#wrap{position:relative;max-width:440px;height:100%;margin:0 auto}
+canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;top:14px;left:0;right:0;text-align:center;pointer-events:none}
+.hud b{font-size:54px;color:#f8fafc;text-shadow:0 2px 20px #22d3ee66}
+.hud div{color:#64748b;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.combo{position:absolute;top:96px;left:0;right:0;text-align:center;color:#fbbf24;font-weight:700;letter-spacing:1px;height:22px}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f1acc;text-align:center;padding:30px;cursor:pointer}
+.ov h1{margin:0 0 6px;font-size:34px}.ov h1 b{color:#22d3ee}
+.ov p{color:#94a3b8;margin:4px 0}
+.ov .btn{margin-top:18px;background:#22d3ee;color:#04222b;border-radius:10px;padding:10px 22px;font-weight:700}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="440" height="720"></canvas>
+  <div class="hud"><b id="score">0</b><div id="best">Best 0</div></div>
+  <div class="combo" id="combo"></div>
+  <div class="ov" id="ov"><h1>Lumio <b>Stack</b></h1><p>Tap, click or press Space to drop the block.</p><p>Line it up. Perfect drops keep your width and build a combo.</p><div class="btn" id="btn">Play</div></div>
+</div>
+<script src="src/core.js"></script>
+<script>
+(function(){
+  var C=document.getElementById("c"),X=C.getContext("2d"),W=440,H=720,BH=24,FIELD=400,PAD=20;
+  var G=new LumioStack.Game({field:FIELD,startW:200,tol:5}), pieces=[], flash=0, state="ready", camY=0, last=0, comboText="", comboT=0;
+  var KEY="lumio-stack-best-v1", best=0; try{best=+localStorage.getItem(KEY)||0}catch(e){}
+  function $(i){return document.getElementById(i)}
+  function hue(l){return (200+l*9)%360}
+  function col(l,a){return "hsl("+hue(l)+",70%,"+(a||58)+"%)"}
+  function hud(){ $("score").textContent=G.score; $("best").textContent="Best "+best; $("combo").textContent=comboT>0?comboText:"" }
+  function draw(){
+    var g=X.createLinearGradient(0,0,0,H); g.addColorStop(0,"hsl("+hue(G.level)+",45%,16%)"); g.addColorStop(1,"#0b0f1a");
+    X.fillStyle=g; X.fillRect(0,0,W,H);
+    var baseY=H-90+camY;
+    for(var i=0;i<G.blocks.length;i++){
+      var b=G.blocks[i], y=baseY-i*BH;
+      if(y>H+BH) continue;
+      X.fillStyle=col(i); X.fillRect(PAD+b.x,y,b.w,BH-2);
+      X.fillStyle="rgba(255,255,255,.18)"; X.fillRect(PAD+b.x,y,b.w,4);
+    }
+    if(!G.over&&state==="play"){
+      var my=baseY-G.blocks.length*BH; X.fillStyle=col(G.blocks.length); X.fillRect(PAD+G.x(),my,G.curW,BH-2);
+      X.fillStyle="rgba(255,255,255,.18)"; X.fillRect(PAD+G.x(),my,G.curW,4);
+    }
+    for(var j=0;j<pieces.length;j++){var p=pieces[j]; X.globalAlpha=Math.max(p.a,0); X.fillStyle=col(p.l); X.fillRect(PAD+p.x,p.y+camY,p.w,BH-2); X.globalAlpha=1}
+    if(flash>0){X.fillStyle="rgba(255,255,255,"+(flash*0.25)+")";X.fillRect(0,0,W,H)}
+  }
+  function step(t){
+    var dt=Math.min((t-last)/1000,0.05); last=t;
+    if(state==="play") G.tick(dt);
+    var wantCam=Math.max(0,(G.blocks.length-8)*BH); camY+=(wantCam-camY)*Math.min(dt*6,1);
+    for(var i=pieces.length-1;i>=0;i--){var p=pieces[i];p.vy+=1500*dt;p.y+=p.vy*dt;p.a-=dt*0.9;if(p.a<=0)pieces.splice(i,1)}
+    if(flash>0)flash-=dt*5; if(comboT>0)comboT-=dt; hud(); draw(); requestAnimationFrame(step);
+  }
+  function spawnCut(cut,level){ if(!cut)return; pieces.push({x:cut.x,w:cut.w,y:H-90-level*BH,vy:0,a:1,l:level}) }
+  function act(){
+    if(state==="ready"||state==="over"){ start(); return }
+    var lvl=G.blocks.length, r=G.drop();
+    spawnCut(r.cut,lvl);
+    if(r.perfect){flash=1; comboText=G.combo>1?"PERFECT x"+G.combo:"PERFECT"; comboT=0.9}
+    if(r.over){ state="over"; if(G.score>best){best=G.score;try{localStorage.setItem(KEY,best)}catch(e){}} showOver() }
+  }
+  function showOver(){ var o=$("ov"); o.className="ov"; o.innerHTML="<h1>"+G.score+" points</h1><p>"+G.level+" blocks high, best combo "+G.bestCombo+"</p><p>Best: "+best+"</p><div class='btn'>Play again</div>" }
+  function start(){ G.reset(); pieces=[]; camY=0; state="play"; $("ov").className="ov hide" }
+  document.addEventListener("keydown",function(e){ if(e.code==="Space"||e.key==="Enter"){e.preventDefault();act()} });
+  C.addEventListener("pointerdown",function(e){e.preventDefault();act()});
+  $("ov").addEventListener("pointerdown",function(e){e.preventDefault();act()});
+  // #demo, #demo-over: scripted drops through the real rules, used for README captures.
+  var h=location.hash;
+  if(h==="#demo"||h==="#demo-over"){
+    start(); var offs=[0,22,0,0,0,0,-30,0,0,14,0,0,0,0,0,0,26,0,0,0,0];
+    for(var i=0;i<offs.length;i++){ var tx=G.top().x+offs[i]; var r=G.dropAt(tx); if(r.perfect){comboText="PERFECT x"+G.combo;comboT=5} }
+    if(h==="#demo-over"){ G.dropAt(G.top().x+G.top().w+G.curW+5); state="over"; best=Math.max(best,G.score); showOver() }
+    G.t=61; camY=Math.max(0,(G.blocks.length-8)*BH); hud();
+    // freeze: draw one frame, no animation loop
+    state=(h==="#demo")?"play":"over"; draw(); return;
+  }
+  hud(); requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
