@@ -1,6 +1,6 @@
 # Lumio Stack
 
-[![CI](https://github.com/lumiocraft/lumio-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-stack/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-stack?color=555555)](https://github.com/lumiocraft/lumio-stack/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
+[![CI](https://github.com/lumiocraft/lumio-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-stack/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-stack?color=e8a333)](https://github.com/lumiocraft/lumio-stack/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-e8a333.svg)](LICENSE)
 
 A one-button stacking game. A block slides across the screen, you drop it on the tower, and whatever hangs over the edge is cut off. The tower gets narrower with every miss and the block gets faster. One file, works offline on desktop and phone, no ads, no account.
 
