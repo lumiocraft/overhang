@@ -4,7 +4,8 @@
 
 A one-button stacking game. A block slides across the screen, you drop it on the tower, and whatever hangs over the edge is cut off. The tower gets narrower with every miss and the block gets faster. One file, works offline on desktop and phone, no ads, no account.
 
-<p align="center"><img src="assets/play.png" alt="Overhang gameplay" width="300"> <img src="assets/gameover.png" alt="Game over screen" width="300"></p>
+<p align="center"><img src="assets/start.png" alt="1. Start screen" width="240"> <img src="assets/play.png" alt="2. Gameplay" width="240"> <img src="assets/gameover.png" alt="3. Game over screen" width="240"></p>
+<p align="center">1. Start screen &nbsp;&nbsp; 2. Stacking &nbsp;&nbsp; 3. Game over</p>
 
 ## Play
 
