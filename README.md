@@ -8,7 +8,7 @@ A one-button stacking game. A block slides across the screen, you drop it on the
 
 ## Play
 
-Download `LumioStack-<version>.html` from [Releases](../../releases/latest) and open it in any modern browser, or open `index.html` from a clone.
+Download `Overhang-<version>.html` from [Releases](../../releases/latest) and open it in any modern browser, or open `index.html` from a clone.
 
 - Tap, click or press Space / Enter to drop the block. Same key restarts.
 - A drop within 5 px of the block below is **perfect**: it snaps into place and keeps its width.

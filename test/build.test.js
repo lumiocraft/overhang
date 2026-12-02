@@ -8,5 +8,5 @@ test("single-file build has no external scripts and no network URLs", () => {
   const html = fs.readFileSync("dist/overhang.html", "utf8");
   assert.ok(!/<script src=/.test(html));
   assert.ok(!/https?:\/\//.test(html));
-  assert.ok(html.includes("LumioStack"));
+  assert.ok(html.includes("Overhang"));
 });

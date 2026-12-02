@@ -77,5 +77,5 @@
 
   var api = { Game: Game };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
-  else root.LumioStack = api;
+  else root.Overhang = api;
 })(typeof self !== "undefined" ? self : this);
