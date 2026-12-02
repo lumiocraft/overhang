@@ -1,10 +1,10 @@
-# Lumio Stack
+# Overhang
 
-[![CI](https://github.com/lumiocraft/lumio-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-stack/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-stack?color=e8a333)](https://github.com/lumiocraft/lumio-stack/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-e8a333.svg)](LICENSE)
+[![CI](https://github.com/lumiocraft/overhang/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/overhang/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/overhang?color=e8a333)](https://github.com/lumiocraft/overhang/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-e8a333.svg)](LICENSE)
 
 A one-button stacking game. A block slides across the screen, you drop it on the tower, and whatever hangs over the edge is cut off. The tower gets narrower with every miss and the block gets faster. One file, works offline on desktop and phone, no ads, no account.
 
-<p align="center"><img src="assets/play.png" alt="Lumio Stack gameplay" width="300"> <img src="assets/gameover.png" alt="Game over screen" width="300"></p>
+<p align="center"><img src="assets/play.png" alt="Overhang gameplay" width="300"> <img src="assets/gameover.png" alt="Game over screen" width="300"></p>
 
 ## Play
 
@@ -33,7 +33,7 @@ The images are real renders of the game in headless Chrome. The drops in them co
 
 ```
 npm test
-npm run build   # writes dist/lumio-stack.html
+npm run build   # writes dist/overhang.html
 ```
 
 MIT licensed. See NOTICE.md.

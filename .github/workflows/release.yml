@@ -18,7 +18,7 @@ jobs:
         run: |
           V=${GITHUB_REF_NAME#v}
           node scripts/build.js
-          cp dist/lumio-stack.html dist/LumioStack-$V.html
+          cp dist/overhang.html dist/LumioStack-$V.html
           (cd dist && sha256sum LumioStack-$V.html > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
       - uses: softprops/action-gh-release@v2
         with:

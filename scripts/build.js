@@ -1,4 +1,4 @@
-// Inlines the two script files into a single offline HTML file: dist/lumio-stack.html
+// Inlines the two script files into a single offline HTML file: dist/overhang.html
 const fs = require("fs");
 let html = fs.readFileSync("index.html", "utf8");
 for (const f of ["src/core.js"]) {
@@ -7,5 +7,5 @@ for (const f of ["src/core.js"]) {
   html = html.replace(tag, () => "<script>\n" + fs.readFileSync(f, "utf8") + "\n</script>");
 }
 fs.mkdirSync("dist", { recursive: true });
-fs.writeFileSync("dist/lumio-stack.html", html);
-console.log("wrote dist/lumio-stack.html", html.length, "bytes");
+fs.writeFileSync("dist/overhang.html", html);
+console.log("wrote dist/overhang.html", html.length, "bytes");

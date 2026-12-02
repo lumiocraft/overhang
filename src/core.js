@@ -1,4 +1,4 @@
-// Pure game rules for Lumio Stack. No DOM, no timers. Works in browsers and Node.
+// Pure game rules for Overhang. No DOM, no timers. Works in browsers and Node.
 (function (root) {
   "use strict";
 
