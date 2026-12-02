@@ -38,3 +38,7 @@ npm run build   # writes dist/overhang.html
 ```
 
 MIT licensed. See NOTICE.md.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
