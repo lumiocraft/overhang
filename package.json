@@ -1,6 +1,6 @@
 {
   "name": "overhang",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A one-button stacking game in one offline HTML file.",
   "license": "MIT",
   "private": true,
