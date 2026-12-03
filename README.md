@@ -7,6 +7,14 @@ A one-button stacking game. A block slides across the screen, you drop it on the
 <p align="center"><img src="assets/start.png" alt="1. Start screen" width="240"> <img src="assets/play.png" alt="2. Gameplay" width="240"> <img src="assets/gameover.png" alt="3. Game over screen" width="240"></p>
 <p align="center">1. Start screen &nbsp;&nbsp; 2. Stacking &nbsp;&nbsp; 3. Game over</p>
 
+## Start here
+
+1. Open https://lumiocraft.github.io/overhang/ in any browser. Nothing to install, no account, no ads.
+2. Click, tap or press Space to drop the block. A drop within 5 px of the block below snaps into place; anything hanging over the edge is cut off.
+3. When the run ends, press Space to start again. Your best score stays in this browser.
+
+To play offline, download `Overhang-<version>.html` from [Releases](../../releases/latest) and open that file in any browser.
+
 ## Play
 
 Download `Overhang-<version>.html` from [Releases](../../releases/latest) and open it in any modern browser, or open `index.html` from a clone.
