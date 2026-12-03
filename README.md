@@ -13,11 +13,9 @@ A one-button stacking game. A block slides across the screen, you drop it on the
 2. Click, tap or press Space to drop the block. A drop within 5 px of the block below snaps into place; anything hanging over the edge is cut off.
 3. When the run ends, press Space to start again. Your best score stays in this browser.
 
-To play offline, download `Overhang-<version>.html` from [Releases](../../releases/latest) and open that file in any browser.
+To play offline, download `Overhang-<version>.html` from [Releases](../../releases/latest) and open that file in any browser, or open `index.html` from a clone.
 
 ## Play
-
-Download `Overhang-<version>.html` from [Releases](../../releases/latest) and open it in any modern browser, or open `index.html` from a clone.
 
 - Tap, click or press Space / Enter to drop the block. Same key restarts.
 - A drop within 5 px of the block below is **perfect**: it snaps into place and keeps its width.
